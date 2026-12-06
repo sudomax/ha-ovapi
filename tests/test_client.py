@@ -9,12 +9,12 @@ from zoneinfo import ZoneInfo
 import pytest
 from aiohttp import ClientResponseError
 
-from custom_components.ovapi.ovapi_client import (
+from custom_components.ovapi_departures.ovapi_client import (
     OvapiClient,
     OvapiConnectionError,
     OvapiStopNotFoundError,
 )
-from custom_components.ovapi.ovapi_client.models import (
+from custom_components.ovapi_departures.ovapi_client.models import (
     OvapiDeparture,
     OvapiStop,
     OvapiStopDepartures,

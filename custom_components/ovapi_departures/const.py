@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-DOMAIN = "ovapi"
+DOMAIN = "ovapi_departures"
 
 # Configuration keys
 CONF_STOP_CODE = "stop_code"

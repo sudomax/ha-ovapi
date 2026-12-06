@@ -4,17 +4,17 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from custom_components.ovapi.config_flow import OvapiConfigFlow
-from custom_components.ovapi.const import (
+from custom_components.ovapi_departures.config_flow import OvapiConfigFlow
+from custom_components.ovapi_departures.const import (
     ALL_LINES_VALUE,
     CONF_LINE_NUMBER,
     CONF_STOP_CODE,
 )
-from custom_components.ovapi.ovapi_client.exceptions import (
+from custom_components.ovapi_departures.ovapi_client.exceptions import (
     OvapiConnectionError,
     OvapiStopNotFoundError,
 )
-from custom_components.ovapi.ovapi_client.models import (
+from custom_components.ovapi_departures.ovapi_client.models import (
     OvapiStop,
     OvapiStopDepartures,
 )
@@ -38,7 +38,7 @@ async def test_config_flow_all_lines_default():
     mock_data = OvapiStopDepartures(stop=mock_stop, departures=[])
 
     with patch(
-        "custom_components.ovapi.config_flow.OvapiClient.get_stop_departures",
+        "custom_components.ovapi_departures.config_flow.OvapiClient.get_stop_departures",
         new=AsyncMock(return_value=mock_data),
     ):
         result = await flow.async_step_user({CONF_STOP_CODE: "30005029"})
@@ -60,7 +60,7 @@ async def test_config_flow_single_line():
     mock_data = OvapiStopDepartures(stop=mock_stop, departures=[])
 
     with patch(
-        "custom_components.ovapi.config_flow.OvapiClient.get_stop_departures",
+        "custom_components.ovapi_departures.config_flow.OvapiClient.get_stop_departures",
         new=AsyncMock(return_value=mock_data),
     ):
         result = await flow.async_step_user(
@@ -84,7 +84,7 @@ async def test_config_flow_multiple_lines():
     mock_data = OvapiStopDepartures(stop=mock_stop, departures=[])
 
     with patch(
-        "custom_components.ovapi.config_flow.OvapiClient.get_stop_departures",
+        "custom_components.ovapi_departures.config_flow.OvapiClient.get_stop_departures",
         new=AsyncMock(return_value=mock_data),
     ):
         result = await flow.async_step_user(
@@ -108,7 +108,7 @@ async def test_config_flow_input_sanitization():
     mock_data = OvapiStopDepartures(stop=mock_stop, departures=[])
 
     with patch(
-        "custom_components.ovapi.config_flow.OvapiClient.get_stop_departures",
+        "custom_components.ovapi_departures.config_flow.OvapiClient.get_stop_departures",
         new=AsyncMock(return_value=mock_data),
     ) as mock_get:
         result = await flow.async_step_user({CONF_STOP_CODE: " TPC: 3000 5029 "})
@@ -129,7 +129,7 @@ async def test_config_flow_errors():
 
     # Stop not found (404)
     with patch(
-        "custom_components.ovapi.config_flow.OvapiClient.get_stop_departures",
+        "custom_components.ovapi_departures.config_flow.OvapiClient.get_stop_departures",
         new=AsyncMock(side_effect=OvapiStopNotFoundError("Not found")),
     ):
         res_404 = await flow.async_step_user({CONF_STOP_CODE: "99999999"})
@@ -138,7 +138,7 @@ async def test_config_flow_errors():
 
     # Connection error
     with patch(
-        "custom_components.ovapi.config_flow.OvapiClient.get_stop_departures",
+        "custom_components.ovapi_departures.config_flow.OvapiClient.get_stop_departures",
         new=AsyncMock(side_effect=OvapiConnectionError("Timeout")),
     ):
         res_conn = await flow.async_step_user({CONF_STOP_CODE: "30005029"})

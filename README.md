@@ -39,7 +39,7 @@ Every Dutch transit stop pole has its **Haltenummer** (Timing Point Code — a 7
 2. Download **Dutch Public Transport (OVapi)** and restart Home Assistant.
 
 ### Option 2: Manual Installation
-1. Copy the `custom_components/ovapi` folder into your Home Assistant `config/custom_components/` directory.
+1. Copy the `custom_components/ovapi_departures` folder into your Home Assistant `config/custom_components/` directory.
 2. Restart Home Assistant.
 
 ---

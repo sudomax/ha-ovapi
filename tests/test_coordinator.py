@@ -7,15 +7,15 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
-from custom_components.ovapi.const import (
+from custom_components.ovapi_departures.const import (
     BACKOFF_INTERVALS,
     POLL_INTERVAL_ACTIVE,
     POLL_INTERVAL_DORMANT,
     POLL_INTERVAL_FAR,
 )
-from custom_components.ovapi.coordinator import OvapiDataUpdateCoordinator
-from custom_components.ovapi.ovapi_client.exceptions import OvapiConnectionError
-from custom_components.ovapi.ovapi_client.models import (
+from custom_components.ovapi_departures.coordinator import OvapiDataUpdateCoordinator
+from custom_components.ovapi_departures.ovapi_client.exceptions import OvapiConnectionError
+from custom_components.ovapi_departures.ovapi_client.models import (
     AMSTERDAM_TZ,
     OvapiDeparture,
     OvapiStop,
