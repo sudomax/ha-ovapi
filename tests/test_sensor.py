@@ -11,7 +11,7 @@ import pytest
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from custom_components.ovapi.const import (
+from custom_components.ovapi_departures.const import (
     ATTR_DELAY_MINUTES,
     ATTR_DESTINATION,
     ATTR_LINE_NUMBER,
@@ -24,19 +24,19 @@ from custom_components.ovapi.const import (
     DEPARTURES_COUNT,
     DOMAIN,
 )
-from custom_components.ovapi.ovapi_client.models import (
+from custom_components.ovapi_departures.ovapi_client.models import (
     AMSTERDAM_TZ,
     OvapiDeparture,
     OvapiStop,
     OvapiStopDepartures,
 )
-from custom_components.ovapi.sensor import (
+from custom_components.ovapi_departures.sensor import (
     OvapiDepartureSensor,
     async_setup_entry,
 )
 
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "tpc_30005029.json"
-COMPONENT_DIR = Path(__file__).parent.parent / "custom_components" / "ovapi"
+COMPONENT_DIR = Path(__file__).parent.parent / "custom_components" / "ovapi_departures"
 
 
 def load_fixture_data() -> OvapiStopDepartures:

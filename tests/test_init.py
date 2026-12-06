@@ -6,9 +6,9 @@ import pytest
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from custom_components.ovapi import async_setup_entry, async_unload_entry
-from custom_components.ovapi.const import CONF_LINE_NUMBER, CONF_STOP_CODE, DOMAIN
-from custom_components.ovapi.ovapi_client.models import OvapiStop, OvapiStopDepartures
+from custom_components.ovapi_departures import async_setup_entry, async_unload_entry
+from custom_components.ovapi_departures.const import CONF_LINE_NUMBER, CONF_STOP_CODE, DOMAIN
+from custom_components.ovapi_departures.ovapi_client.models import OvapiStop, OvapiStopDepartures
 
 
 @pytest.mark.asyncio
@@ -25,11 +25,11 @@ async def test_async_setup_and_unload_entry():
 
     with (
         patch(
-            "custom_components.ovapi.coordinator.OvapiClient.get_stop_departures",
+            "custom_components.ovapi_departures.coordinator.OvapiClient.get_stop_departures",
             new=AsyncMock(return_value=mock_data),
         ),
         patch(
-            "custom_components.ovapi.coordinator.OvapiClient.close",
+            "custom_components.ovapi_departures.coordinator.OvapiClient.close",
             new=AsyncMock(),
         ) as mock_close,
     ):
