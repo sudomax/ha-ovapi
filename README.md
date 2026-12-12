@@ -3,7 +3,7 @@
 Real-time departures for buses, trams, metros, ferries, and regional trains across the Netherlands using [OVapi](http://v0.ovapi.nl) open data, built to be set up in seconds with zero maintenance.
 
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-blue.svg)
-![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)
+![Marketplace (HACS)](https://img.shields.io/badge/Marketplace%20%28HACS%29-Default-41BDF5.svg)
 [![Validate](https://github.com/sudomax/ha-ovapi/actions/workflows/validate.yml/badge.svg)](https://github.com/sudomax/ha-ovapi/actions/workflows/validate.yml)
 [![Tests & Lint](https://github.com/sudomax/ha-ovapi/actions/workflows/tests.yml/badge.svg)](https://github.com/sudomax/ha-ovapi/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -31,14 +31,18 @@ Every Dutch transit stop pole has its **Haltenummer** (Timing Point Code — a 7
 
 ## 🚀 Installation
 
-### Option 1: Via HACS (Recommended)
+### Option 1: Via the Marketplace (HACS) — Recommended
+
+1. Open the **Marketplace** (HACS) in Home Assistant.
+2. Search for **Dutch Public Transport (OVapi)**.
+3. Click **Download**, then restart Home Assistant.
+
+You can also open the integration directly in your Home Assistant instance:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sudomax&repository=ha-ovapi&category=integration)
 
-1. Click the **Open HACS Repository** button above (or open **HACS** in Home Assistant → three dots top right → **Custom repositories** → add `https://github.com/sudomax/ha-ovapi` with category **Integration**).
-2. Download **Dutch Public Transport (OVapi)** and restart Home Assistant.
-
 ### Option 2: Manual Installation
+
 1. Copy the `custom_components/ovapi_departures` folder into your Home Assistant `config/custom_components/` directory.
 2. Restart Home Assistant.
 
